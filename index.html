@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SceneVoice — Light-Novel Dialogue Studio for Grok</title>
+  <meta name="description" content="Turn a scene premise into a cast, dialogue script, and voice preview. Built for the Grok API, with an offline demo mode." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav>
+      <div class="brand"><span class="mark">SV</span> SceneVoice</div>
+      <div class="nav-links">
+        <a href="#studio">Studio</a>
+        <a href="#how">How it works</a>
+        <a href="https://grok.com/builders" target="_blank" rel="noreferrer">Grok for Builders</a>
+      </div>
+    </nav>
+    <div class="hero-copy">
+      <p class="eyebrow">A creator tool built for Grok</p>
+      <h1>From one scene idea to a voiced light-novel script.</h1>
+      <p class="lede">SceneVoice helps indie writers prototype character-driven scenes: define a cast, generate dialogue in a Japanese light-novel rhythm, hear each line read aloud, check the dialogue balance, and export a production-ready script.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#studio">Try the studio</a>
+        <button class="button ghost" id="loadSampleTop" type="button">Load sample scene</button>
+      </div>
+      <ul class="proof">
+        <li>Grok API ready</li>
+        <li>Offline demo mode</li>
+        <li>Per-character voice preview</li>
+        <li>Markdown / JSON export</li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="studio" class="layout">
+    <section class="panel controls" aria-label="Scene controls">
+      <h2>1. Cast &amp; scene</h2>
+
+      <label>Scene premise
+        <textarea id="premise" rows="4">A sky-pirate scout who is afraid of heights gets caught stealing a ship's ledger, but the smiling vice-captain reveals the ledger was bait and offers her a job instead.</textarea>
+      </label>
+
+      <div class="grid two">
+        <label>Genre
+          <select id="genre">
+            <option>Airship fantasy</option>
+            <option>Guild fantasy</option>
+            <option>School comedy</option>
+            <option>Space opera</option>
+            <option>Urban mystery</option>
+          </select>
+        </label>
+        <label>Output language
+          <select id="language">
+            <option value="English">English</option>
+            <option value="Japanese">Japanese</option>
+            <option value="Chinese">Chinese</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="grid two">
+        <label>Tone
+          <select id="tone">
+            <option>Playful, with tsukkomi</option>
+            <option>Warm and earnest</option>
+            <option>Tense negotiation</option>
+            <option>Dry deadpan comedy</option>
+          </select>
+        </label>
+        <label>Lines
+          <input id="lineCount" type="number" min="6" max="30" value="14" />
+        </label>
+      </div>
+
+      <h3>Characters</h3>
+      <div id="characters"></div>
+      <button class="button small ghost" id="addCharacter" type="button">+ Add character</button>
+
+      <h2 class="spaced">2. Generate</h2>
+      <div class="api-box">
+        <label>Grok model
+          <input id="model" value="grok-4.7" autocomplete="off" />
+        </label>
+        <label>xAI API key <span class="hint">(optional; kept in memory only, never saved)</span>
+          <input id="apiKey" type="password" placeholder="xai-…  — leave empty for demo mode" autocomplete="off" />
+        </label>
+        <p class="hint">With a key, SceneVoice calls <code>api.x.ai/v1/chat/completions</code> from your browser. Without one, it uses a local demo generator so reviewers can try the full workflow.</p>
+      </div>
+      <button class="button primary wide" id="generate" type="button">Generate scene</button>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section class="panel output" aria-label="Generated script">
+      <div class="output-head">
+        <div>
+          <h2>3. Script &amp; voice preview</h2>
+          <p id="modeLabel" class="hint">Sample scene loaded. Press Generate to make your own.</p>
+        </div>
+        <div class="actions">
+          <button class="button small" id="play" type="button">▶ Play voices</button>
+          <button class="button small ghost" id="stop" type="button">Stop</button>
+        </div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+      <article id="script" class="script"></article>
+
+      <div class="export-row">
+        <button class="button small" id="copyMd" type="button">Copy Markdown</button>
+        <button class="button small ghost" id="downloadMd" type="button">Download .md</button>
+        <button class="button small ghost" id="downloadJson" type="button">Download .json</button>
+      </div>
+    </section>
+  </main>
+
+  <section id="how" class="how">
+    <h2>Why Grok?</h2>
+    <div class="cards">
+      <article>
+        <h3>Dialogue first</h3>
+        <p>Light novels live in spoken rhythm: short paragraphs, one speaker per beat, inner monologue as live consciousness. SceneVoice prompts Grok for structured lines instead of summary prose, then measures the result.</p>
+      </article>
+      <article>
+        <h3>Voice casting</h3>
+        <p>Every character carries pitch, rate, and language settings, so a writer can hear whether a scene plays before paying for full voice production.</p>
+      </article>
+      <article>
+        <h3>Roadmap with Ultra</h3>
+        <p>Next steps are Grok Voice for real character voices, image generation for scene keyframes, and long-context continuity across chapters — exactly the feedback loop Builders is for.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p>SceneVoice is an independent prototype. Not affiliated with SpaceXSI / xAI. Demo scenes are original.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
