@@ -4,6 +4,8 @@
 
 SceneVoice is a creator tool for indie light-novel and visual-novel writers. Define a cast and a scene premise, generate a dialogue-driven script with Grok, hear every line read in a per-character voice, check the dialogue balance, and export the result as Markdown or JSON for production.
 
+**Live demo:** https://jajkasama114.github.io/scenevoice/ — no API key needed, demo mode runs the full workflow.
+
 ![Status](https://img.shields.io/badge/status-prototype-orange)
 ![Grok](https://img.shields.io/badge/built%20for-Grok%20API-black)
 ![License](https://img.shields.io/badge/license-MIT-blue)
